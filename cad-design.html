@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAD &amp; Design | Viraj Patil</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Dancing+Script&family=Inter:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a class="script logo" href="index.html">Viraj</a>
+    <div><a href="index.html#skills">&larr; Back to Portfolio</a></div>
+  </nav>
+
+  <section class="banner dark" style="min-height: 40vh; padding: 80px 20px;">
+    <h2><span class="script">Skill 01</span>CAD &amp; Design</h2>
+  </section>
+
+  <article class="project" id="project-gearbox">
+    <div>
+      <h3><span class="script">AutoCAD Project 01</span>Industrial Gearbox Assembly</h3>
+      <p>Real 3D CAD solid assembly designed in AutoCAD, featuring precision housing geometry, bore profiles, and multi-view engineering representation.</p>
+      <ul>
+        <li>3D Solid Modelling (AutoCAD)</li>
+        <li>2D Orthographic &amp; Sectional Geometry</li>
+        <li>Gearbox Housing &amp; Bore Alignment</li>
+        <li>Interactive 360° CAD Inspection</li>
+      </ul>
+      <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px;">
+        <button id="open-3d-modal" type="button" class="pill-btn solid-dark">View 360° 3D Model</button>
+        <a class="pill-btn" href="models/Industrial_Gearbox_Assembly.dwg" download>Download .dwg</a>
+      </div>
+    </div>
+    <div class="gallery cad-gallery">
+      <button type="button" class="cad-preview-card" data-view="iso" aria-label="Open 360° view from Isometric angle">
+        <canvas id="preview-iso"></canvas>
+        <span>Isometric 3D</span>
+      </button>
+      <button type="button" class="cad-preview-card" data-view="front" aria-label="Open 360° view from Front angle">
+        <canvas id="preview-front"></canvas>
+        <span>Front View</span>
+      </button>
+      <button type="button" class="cad-preview-card" data-view="wire" aria-label="Open 360° wireframe view">
+        <canvas id="preview-wire"></canvas>
+        <span>CAD Wireframe</span>
+      </button>
+    </div>
+  </article>
+
+  <!-- 360° 3D CAD Modal -->
+  <div id="cad-modal" class="cad-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cad-modal-title">
+    <div class="cad-modal-dialog">
+      <div class="cad-modal-header">
+        <div>
+          <span class="cad-modal-tag">360° INTERACTIVE CAD VIEWER</span>
+          <h4 id="cad-modal-title">Industrial Gearbox Assembly.dwg</h4>
+        </div>
+        <button id="close-3d-modal" type="button" class="cad-close-btn" aria-label="Close 360° viewer">&times;</button>
+      </div>
+      <div class="cad-canvas-wrap">
+        <canvas id="cad-3d-canvas"></canvas>
+        <div id="cad-loading" class="cad-loading">Loading 3D Gearbox Model...</div>
+      </div>
+      <div class="cad-modal-toolbar">
+        <span class="cad-hint">Drag to rotate 360° &bull; Scroll to zoom &bull; Right-drag to pan</span>
+        <div class="cad-toolbar-btns">
+          <button id="toggle-rotate-btn" type="button" class="pill-btn">Auto-Rotate: ON</button>
+          <button id="toggle-wire-btn" type="button" class="pill-btn">Wireframe</button>
+          <button id="reset-view-btn" type="button" class="pill-btn solid">Reset View</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="viewer3d.js"></script>
+</body>
+</html>
